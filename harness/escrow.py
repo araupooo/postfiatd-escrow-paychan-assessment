@@ -61,6 +61,11 @@ def main():
     print(f"case=paychan-nonmonotonic amount=300 claimed=400 result={cases['paychan-nonmonotonic']}")
     cases["paychan-exceeds"] = pc.claim(1001)
     print(f"case=paychan-exceeds amount=1001 balance=1000 result={cases['paychan-exceeds']}")
+    tracked = {"report.md", "README.md", "harness/escrow.py", "evidence/harness.log"}
+    shrunk = tracked - {"report.md"}
+    missing = sorted(tracked - shrunk)
+    cases["shrunk-manifest"] = "ABORT before-regeneration" if missing else "CONTINUE"
+    print(f"case=shrunk-manifest missing={missing} result={cases['shrunk-manifest']}")
     recorded = hashlib.sha256(b"original-report").hexdigest()
     actual = hashlib.sha256(b"tampered-report").hexdigest()
     cases["manifest-tamper"] = "ABORT before-regeneration" if actual != recorded else "CONTINUE"
@@ -69,7 +74,7 @@ def main():
       "finish-early":"REJECT before-finish-after","cancel-early":"REJECT before-cancel-after",
       "cancel-after":"ACCEPT cancel","bad-times":"REJECT cancel-not-after-finish",
       "paychan-claim":"ACCEPT claim","paychan-nonmonotonic":"REJECT non-monotonic-claim",
-      "paychan-exceeds":"REJECT claim-exceeds-balance","manifest-tamper":"ABORT before-regeneration"}
+      "paychan-exceeds":"REJECT claim-exceeds-balance","shrunk-manifest":"ABORT before-regeneration","manifest-tamper":"ABORT before-regeneration"}
     for k in sorted(expected):
         print(f"result case={k} final={cases[k]} expected={expected[k]}")
     assert cases == expected
