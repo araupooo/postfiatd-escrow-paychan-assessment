@@ -1,0 +1,21 @@
+case=finish-condition result=ACCEPT finish
+case=wrong-fulfillment result=REJECT wrong-fulfillment
+case=finish-early now=50 finish_after=100 result=REJECT before-finish-after
+case=cancel-early now=150 cancel_after=200 result=REJECT before-cancel-after
+case=cancel-after now=200 result=ACCEPT cancel
+case=bad-times result=REJECT cancel-not-after-finish
+case=paychan-claim amount=400 result=ACCEPT claim
+case=paychan-nonmonotonic amount=300 claimed=400 result=REJECT non-monotonic-claim
+case=paychan-exceeds amount=1001 balance=1000 result=REJECT claim-exceeds-balance
+case=manifest-tamper recorded=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 actual=0c30278ebb916a330468139bda4b1bdf1aeff35a7e12876e6c2131e9739fbda3 result=ABORT before-regeneration
+result case=bad-times final=REJECT cancel-not-after-finish expected=REJECT cancel-not-after-finish
+result case=cancel-after final=ACCEPT cancel expected=ACCEPT cancel
+result case=cancel-early final=REJECT before-cancel-after expected=REJECT before-cancel-after
+result case=finish-condition final=ACCEPT finish expected=ACCEPT finish
+result case=finish-early final=REJECT before-finish-after expected=REJECT before-finish-after
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=paychan-claim final=ACCEPT claim expected=ACCEPT claim
+result case=paychan-exceeds final=REJECT claim-exceeds-balance expected=REJECT claim-exceeds-balance
+result case=paychan-nonmonotonic final=REJECT non-monotonic-claim expected=REJECT non-monotonic-claim
+result case=wrong-fulfillment final=REJECT wrong-fulfillment expected=REJECT wrong-fulfillment
+harness=PASS
