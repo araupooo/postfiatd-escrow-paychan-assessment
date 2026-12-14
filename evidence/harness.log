@@ -7,6 +7,7 @@ case=bad-times result=REJECT cancel-not-after-finish
 case=paychan-claim amount=400 result=ACCEPT claim
 case=paychan-nonmonotonic amount=300 claimed=400 result=REJECT non-monotonic-claim
 case=paychan-exceeds amount=1001 balance=1000 result=REJECT claim-exceeds-balance
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
 case=manifest-tamper recorded=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 actual=0c30278ebb916a330468139bda4b1bdf1aeff35a7e12876e6c2131e9739fbda3 result=ABORT before-regeneration
 result case=bad-times final=REJECT cancel-not-after-finish expected=REJECT cancel-not-after-finish
 result case=cancel-after final=ACCEPT cancel expected=ACCEPT cancel
@@ -17,5 +18,6 @@ result case=manifest-tamper final=ABORT before-regeneration expected=ABORT befor
 result case=paychan-claim final=ACCEPT claim expected=ACCEPT claim
 result case=paychan-exceeds final=REJECT claim-exceeds-balance expected=REJECT claim-exceeds-balance
 result case=paychan-nonmonotonic final=REJECT non-monotonic-claim expected=REJECT non-monotonic-claim
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
 result case=wrong-fulfillment final=REJECT wrong-fulfillment expected=REJECT wrong-fulfillment
 harness=PASS
