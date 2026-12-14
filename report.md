@@ -19,7 +19,8 @@ independently resolvable raw/CI evidence and tamper-abort case.
 
 Finish with condition, wrong fulfillment, early finish, early
 cancel, cancel-after, bad times, paychan claim/non-monotonic/
-exceeds-balance, manifest-tamper abort with full digests.
+exceeds-balance, manifest-tamper abort and shrunk-manifest abort
+(manifest missing a tracked file) with full digests.
 
 ## Findings
 
